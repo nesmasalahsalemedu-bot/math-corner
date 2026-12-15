@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#561B9B">
+<title>Area of a Triangle — Mini Lab | Nesma's Math Corner</title>
+<style>
+:root{
+  --p:#561B9B; --p2:#7B36C9; --p3:#9C63DD;
+  --bg:#F5F1FB; --ink:#231533; --mut:#6C6080; --line:#E6DCF5;
+  --card:#FFFFFF; --ok:#17845A; --okbg:#E6F6EE; --bad:#C6373B; --badbg:#FDECEC;
+  --y:#F5C542; --mint:#2FB48C; --coral:#EF6F5B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 12px 34px}
+header{
+  background:linear-gradient(140deg,#3F0F76 0%,var(--p) 42%,var(--p2) 100%);
+  color:#fff;padding:16px 14px 20px;border-radius:0 0 24px 24px;
+  box-shadow:0 8px 22px rgba(86,27,155,.28);position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.07);top:-90px;left:-40px}
+header .inner{max-width:496px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:700}
+h1{margin:3px 0 2px;font-size:21px;font-weight:800;line-height:1.3}
+header .sub{font-size:13px;opacity:.9}
+.brandrow{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:12px;opacity:.92}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--y)}
+
+section{margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 3px 12px rgba(35,21,51,.05)}
+h2{font-size:17px;margin:0 0 8px;color:var(--p);font-weight:800;display:flex;align-items:center;gap:8px}
+h2 .num{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--p);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:800}
+p{margin:8px 0}
+.small{font-size:13.5px;color:var(--mut)}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;white-space:nowrap}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.mono{font-family:"SFMono-Regular",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+
+.narr{display:flex;gap:9px;align-items:flex-start;margin:12px 0 0}
+.bird{flex:0 0 54px;width:54px;height:54px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.bubble{position:relative;background:#FFF7E4;border:1.5px solid #F3DFAE;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.55;flex:1;min-height:44px;box-shadow:0 2px 6px rgba(180,140,40,.10)}
+.bubble::before{content:"";position:absolute;top:16px;right:-8px;width:0;height:0;border:7px solid transparent;border-left-color:#F3DFAE}
+.bubble::after{content:"";position:absolute;top:17px;right:-5.5px;width:0;height:0;border:6px solid transparent;border-left-color:#FFF7E4}
+.bubble .em{color:var(--p);font-weight:800}
+
+.stagecard{padding:10px 8px 8px;background:linear-gradient(180deg,#FFFFFF 0%,#FBF8FF 100%)}
+#stage{display:block;width:100%;height:auto;touch-action:none;border-radius:14px;background:#FCFAFF}
+.hintbar{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--mut);margin-top:4px;text-align:center}
+.hintbar svg{width:15px;height:15px;flex:0 0 15px}
+.controls{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:700;font-family:inherit;background:var(--p);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(86,27,155,.22)}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p3);box-shadow:none}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"]{background:var(--p);color:#fff;border-color:var(--p)}
+
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.chip{border-radius:13px;padding:8px 6px;text-align:center;border:1.5px solid var(--line);background:#fff}
+.chip .lbl{font-size:11px;font-weight:700;color:var(--mut)}
+.chip .val{font-size:17px;font-weight:800;direction:ltr;font-family:"SFMono-Regular",Consolas,monospace}
+.chip.b1{border-color:#B9E3D6;background:#F0FBF7}
+.chip.b1 .val{color:#1C8C6B}
+.chip.h1{border-color:#F0C0B8;background:#FEF4F2}
+.chip.h1 .val{color:#D2543F}
+.chip.ar{border-color:#CDBBEC;background:#F7F1FE;position:relative}
+.chip.ar .val{color:var(--p);font-size:19px}
+.chip.ar.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
+.eqline{margin-top:10px;text-align:center;font-family:"SFMono-Regular",Consolas,monospace;font-size:14.5px;direction:ltr;color:#3B2A57}
+.eqline b{color:var(--p)}
+.lock{display:inline-flex;align-items:center;gap:5px;justify-content:center;width:100%;margin-top:6px;font-size:12.5px;color:var(--ok);font-weight:700}
+.lock svg{width:13px;height:13px}
+
+.keybox{background:#F7F1FE;border:1.5px dashed var(--p3);border-radius:14px;padding:11px 12px;margin-top:10px;text-align:center}
+.keybox .big{font-family:Georgia,serif;font-size:19px;direction:ltr;color:var(--p);font-weight:700}
+.keybox .cap{font-size:12.5px;color:var(--mut);margin-top:3px}
+ul.idea{margin:6px 0 0;padding-inline-start:20px}
+ul.idea li{margin:7px 0;font-size:14.5px}
+.note{display:flex;gap:9px;align-items:flex-start;background:#FFF7E4;border:1.5px solid #F3DFAE;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.note .i{flex:0 0 20px;width:20px;height:20px;border-radius:6px;background:var(--y);color:#5A4200;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
+
+.quiz{border:1.5px solid var(--line);border-radius:14px;padding:11px;margin-top:10px;background:#fff}
+.quiz .qq{font-size:14.5px;font-weight:700;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;margin:6px 0;background:#fff;cursor:pointer;font-size:14.5px;line-height:1.35}
+.opt .k{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:#F3EDFB;color:var(--p);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.opt .v{flex:1;text-align:right}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{font-size:13px;margin-top:6px;font-weight:700;min-height:18px}
+.fb.good{color:var(--ok)} .fb.no{color:var(--bad)}
+footer{text-align:center;font-size:12px;color:var(--mut);margin-top:20px;line-height:1.7}
+footer .nm{color:var(--p);font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div class="eyebrow">Geometry &middot; Mini Lab</div>
+    <h1>Area of a Triangle</h1>
+    <div class="sub">حرّك الرأس على الخط الموازي، وشوف المساحة بتفضل زي ما هي</div>
+    <div class="brandrow"><span class="dot"></span><span>Nesma's Math Corner &middot; Mrs Nesma</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="card stagecard" id="top">
+    <h2><span class="num">1</span> المختبر: حرّك الرأس</h2>
+    <canvas id="stage" width="720" height="432" aria-label="Triangle whose top vertex slides along a line parallel to the base"></canvas>
+    <div class="hintbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#6C6080" stroke-width="2" stroke-linecap="round"><path d="M9 11V6a2 2 0 1 1 4 0v5"/><path d="M13 11V4.5a2 2 0 1 1 4 0V13a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.2-1.8L2 14"/></svg>
+      <span>اسحب النقطة البنفسجي فوق &mdash; هي بتتحرك على الخط المتقطع بس</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btnOutside">طلّع الرأس برة القاعدة</button>
+      <button class="btn ghost" id="btnReset">رجّع من الأول</button>
+      <button class="btn ghost" id="btnGhosts" aria-pressed="true">شوف مثلثات تانية</button>
+    </div>
+    <div class="chips">
+      <div class="chip b1"><div class="lbl">base</div><div class="val" id="vbase">6</div></div>
+      <div class="chip h1"><div class="lbl">height</div><div class="val" id="vheight">4</div></div>
+      <div class="chip ar" id="areaChip"><div class="lbl">Area</div><div class="val" id="varea">12</div></div>
+    </div>
+    <div class="eqline" id="eqline">Area = (6 &times; 4) &divide; 2 = <b>12</b></div>
+    <div class="lock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#17845A" stroke-width="2.2"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>المساحة ثابتة &mdash; ما بتتغيرش مهما حرّكت</span>
+    </div>
+    <div class="narr">
+      <svg class="bird" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="30" cy="36" rx="17" ry="19" fill="#561B9B"/>
+        <ellipse cx="32" cy="42" rx="11" ry="12" fill="#9C63DD"/>
+        <path d="M13 34c-4 3-6 9-4 14 5 1 9-2 11-6z" fill="#3F0F76"/>
+        <circle cx="35" cy="24" r="12" fill="#7B36C9"/>
+        <circle cx="39" cy="22" r="3.1" fill="#fff"/>
+        <circle cx="40" cy="22" r="1.6" fill="#231533"/>
+        <path d="M46 26l8 3-8 4z" fill="#F5C542"/>
+        <path d="M28 16c2-5 6-7 9-6-1 4-4 6-9 6z" fill="#F5C542"/>
+        <path d="M26 54l-3 6M36 55l2 6" stroke="#F5C542" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="bubble" id="say">اسحب الرأس وشوف: الشكل بيتغير، لكن <span class="em">Area</span> بتفضل 12.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span> ليه المساحة ما بتتغيرش؟</h2>
+    <p>مساحة المثلث = نص <span class="en">base &times; height</span>. والـ <span class="en">height</span> هو المسافة العمودية بين الرأس والقاعدة &mdash; مش طول أي ضلع.</p>
+    <ul class="idea">
+      <li>الرأس ماشي على خط <span class="en">parallel</span> للقاعدة، فالـ <span class="en">height</span> بيفضل ثابت.</li>
+      <li>الـ <span class="en">base</span> نفسها ما بتتغيرش.</li>
+      <li>لو الـ <span class="en">base</span> ثابتة والـ <span class="en">height</span> ثابت، يبقى الـ <span class="en">Area</span> ثابتة.</li>
+    </ul>
+    <div class="keybox">
+      <div class="big">Area = &frac12; &times; base &times; height</div>
+      <div class="cap">نفس الـ base ونفس الـ height &rarr; نفس الـ Area</div>
+    </div>
+    <div class="note">
+      <span class="i">!</span>
+      <div>خلي بالك: الشكل بيتغير والـ <span class="en">perimeter</span> بيتغير، لأن أطوال الأضلاع بتتغير. اللي ثابت هو الـ <span class="en">Area</span> بس.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span> جرّب بنفسك</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>
+    <div><span class="nm">Nesma's Math Corner</span> &middot; Mrs Nesma</div>
+    <div>Geometry &middot; <span class="en">Area of a Triangle</span> &middot; Mini Lab</div>
+  </footer>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var canvas = document.getElementById('stage');
+  var ctx = canvas.getContext('2d');
+  var DPR = Math.min(window.devicePixelRatio || 1, 3);
+  var cssW = 340, cssH = 204;
+
+  // fixed world window so the picture never jumps while dragging
+  var WIN = { x0: -2, x1: 8, y0: -1.1, y1: 5.1 };
+  var BASE = 6, H = 4;
+  var APEX_MIN = -1.5, APEX_MAX = 7.5;
+
+  var state = { x: 2, ghosts: true };
+  var view = { s: 30, ox: 0, oy: 0 };
+  var drag = null;
+
+  var COL = {
+    tri: 'rgba(86,27,155,0.18)', triLine: '#561B9B',
+    base: '#1C8C6B', height: '#D2543F', ghost: 'rgba(86,27,155,0.30)'
+  };
+
+  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+  function S(p){ return { x: view.ox + p.x * view.s, y: view.oy - p.y * view.s }; }
+  function toWorld(px, py){ return { x: (px - view.ox) / view.s, y: (view.oy - py) / view.s }; }
+
+  function resize(){
+    var rect = canvas.getBoundingClientRect();
+    cssW = Math.max(240, Math.round(rect.width));
+    cssH = Math.round(cssW * (WIN.y1 - WIN.y0) / (WIN.x1 - WIN.x0));
+    canvas.style.height = cssH + 'px';
+    canvas.width = Math.round(cssW * DPR);
+    canvas.height = Math.round(cssH * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var pad = 6;
+    var s = Math.min((cssW - 2 * pad) / (WIN.x1 - WIN.x0), (cssH - 2 * pad) / (WIN.y1 - WIN.y0));
+    var cx = (WIN.x0 + WIN.x1) / 2, cy = (WIN.y0 + WIN.y1) / 2;
+    view = { s: s, ox: cssW / 2 - cx * s, oy: cssH / 2 + cy * s };
+    draw();
+  }
+
+  function triPath(x){
+    var A = S({ x: 0, y: 0 }), B = S({ x: BASE, y: 0 }), P = S({ x: x, y: H });
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(P.x, P.y);
+    ctx.closePath();
+  }
+
+  function drawGrid(){
+    ctx.save();
+    ctx.strokeStyle = 'rgba(86,27,155,0.07)';
+    ctx.lineWidth = 1;
+    for (var x = 0; x <= BASE; x++){
+      var a = S({ x: x, y: 0 }), b = S({ x: x, y: H });
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    for (var y = 0; y <= H; y++){
+      var c = S({ x: 0, y: y }), d = S({ x: BASE, y: y });
+      ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function label(text, world, color, size, weight){
+    var p = S(world);
+    ctx.save();
+    ctx.font = (weight || '800') + ' ' + (size || 14) + 'px Georgia,"Times New Roman",serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3.6; ctx.strokeStyle = 'rgba(255,255,255,0.94)';
+    ctx.strokeText(text, p.x, p.y);
+    ctx.fillStyle = color;
+    ctx.fillText(text, p.x, p.y);
+    ctx.restore();
+  }
+
+  function draw(){
+    var x = state.x;
+    ctx.clearRect(0, 0, cssW, cssH);
+    drawGrid();
+
+    // ghost triangles: same base, same height, other apexes
+    if (state.ghosts){
+      ctx.save();
+      ctx.setLineDash([3, 5]);
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = 'rgba(86,27,155,0.22)';
+      [-1.2, 3.1, 7.2].forEach(function(gx){
+        if (Math.abs(gx - x) < 0.4) return;
+        triPath(gx); ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // parallel line through the apex
+    var pl = S({ x: WIN.x0 + 0.15, y: H }), pr = S({ x: WIN.x1 - 0.15, y: H });
+    ctx.save();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = '#9C63DD';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(pl.x, pl.y); ctx.lineTo(pr.x, pr.y); ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.font = '600 11px "Segoe UI",Tahoma,Arial,sans-serif';
+    ctx.fillStyle = '#7B36C9';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText('same height', pr.x, pr.y - 4);
+    ctx.restore();
+
+    // the live triangle
+    triPath(x);
+    ctx.fillStyle = COL.tri; ctx.fill();
+    ctx.strokeStyle = COL.triLine; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke();
+
+    // height (perpendicular) from the apex to the base line
+    var top = S({ x: x, y: H }), foot = S({ x: x, y: 0 });
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = COL.height; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(top.x, top.y); ctx.lineTo(foot.x, foot.y); ctx.stroke();
+    ctx.restore();
+
+    // right-angle marker at the foot
+    if (x > 0.15 && x < BASE - 0.15){
+      var m = 0.26 * Math.min(1, 16 / view.s);
+      var q1 = S({ x: x + m, y: 0 }), q2 = S({ x: x + m, y: m }), q3 = S({ x: x, y: m });
+      ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.lineTo(q3.x, q3.y);
+      ctx.strokeStyle = COL.height; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+
+    // the base
+    var A = S({ x: 0, y: 0 }), B = S({ x: BASE, y: 0 });
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+    ctx.strokeStyle = COL.base; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(A.x, A.y - 5); ctx.lineTo(A.x, A.y + 5);
+    ctx.moveTo(B.x, B.y - 5); ctx.lineTo(B.x, B.y + 5);
+    ctx.lineWidth = 2; ctx.stroke();
+
+    // labels
+    label('base = ' + BASE, { x: BASE / 2, y: -0.42 }, COL.base, 13);
+    var hx = (x < BASE / 2) ? x + 0.95 : x - 0.95;
+    label('height = ' + H, { x: hx, y: H / 2 }, COL.height, 13);
+    label('Area = ' + ((BASE * H) / 2), { x: (x + BASE) / 3, y: H / 3 }, '#561B9B', 15);
+
+    // apex handle
+    ctx.save();
+    ctx.beginPath(); ctx.arc(top.x, top.y, 16, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(86,27,155,0.15)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(top.x, top.y, 12.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#561B9B'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(top.x, top.y, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#561B9B'; ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------- readouts ---------- */
+  var varea = document.getElementById('varea');
+  var areaChip = document.getElementById('areaChip');
+  var say = document.getElementById('say');
+
+  function narrator(x){
+    if (x < -0.05 || x > BASE + 0.05)
+      return 'الرأس طلع برة القاعدة، والـ <span class="em">Area</span> لسه 12! لأن الـ <span class="em">height</span> ما اتغيرش.';
+    if (x < 0.6 || x > BASE - 0.6)
+      return 'الرأس بقى فوق طرف القاعدة، فالمثلث <span class="em">right-angled</span>. وبرضو الـ <span class="em">Area</span> = 12.';
+    if (Math.abs(x - BASE / 2) < 0.5)
+      return 'هنا المثلث شكله متساوي الضلعين، والـ <span class="em">Area</span> زي ما هي 12.';
+    return 'الشكل بيتغير، لكن <span class="em">base</span> و <span class="em">height</span> ثابتين، يبقى <span class="em">Area</span> ثابتة.';
+  }
+
+  function pulse(){
+    areaChip.classList.remove('pop');
+    void areaChip.offsetWidth;
+    areaChip.classList.add('pop');
+  }
+
+  /* ---------- interaction ---------- */
+  function localPt(e){
+    var r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function insideTri(px, py){
+    var A = S({ x: 0, y: 0 }), B = S({ x: BASE, y: 0 }), P = S({ x: state.x, y: H });
+    function sign(p1, p2, p3){ return (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y); }
+    var pt = { x: px, y: py };
+    var d1 = sign(pt, A, B), d2 = sign(pt, B, P), d3 = sign(pt, P, A);
+    var neg = (d1 < 0) || (d2 < 0) || (d3 < 0), pos = (d1 > 0) || (d2 > 0) || (d3 > 0);
+    return !(neg && pos);
+  }
+
+  function onDown(e){
+    var p = localPt(e);
+    var apex = S({ x: state.x, y: H });
+    var d = Math.sqrt(Math.pow(p.x - apex.x, 2) + Math.pow(p.y - apex.y, 2));
+    if (d > 38 && !insideTri(p.x, p.y)) return;
+    drag = true;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }
+
+  function onMove(e){
+    if (!drag) return;
+    e.preventDefault();
+    var p = localPt(e);
+    var w = toWorld(p.x, p.y);
+    var nx = clamp(w.x, APEX_MIN, APEX_MAX);
+    if (Math.abs(nx - state.x) > 0.01){
+      state.x = nx;
+      draw();
+      say.innerHTML = narrator(state.x);
+    }
+  }
+
+  function onUp(){
+    if (!drag) return;
+    drag = false;
+    pulse();
+  }
+
+  canvas.addEventListener('pointerdown', onDown, { passive: false });
+  canvas.addEventListener('pointermove', onMove, { passive: false });
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  /* ---------- buttons ---------- */
+  function moveTo(target){
+    var from = state.x, t0 = performance.now(), dur = 420;
+    function step(t){
+      var k = Math.min(1, (t - t0) / dur);
+      var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      state.x = from + (target - from) * e;
+      draw();
+      say.innerHTML = narrator(state.x);
+      if (k < 1) requestAnimationFrame(step); else { state.x = target; draw(); pulse(); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  document.getElementById('btnOutside').addEventListener('click', function(){ moveTo(-1.2); });
+  document.getElementById('btnReset').addEventListener('click', function(){ moveTo(2); });
+  var bg = document.getElementById('btnGhosts');
+  bg.addEventListener('click', function(){
+    state.ghosts = !state.ghosts;
+    bg.setAttribute('aria-pressed', state.ghosts ? 'true' : 'false');
+    draw();
+  });
+
+  /* ---------- quiz ---------- */
+  var QS = [
+    { q: 'حرّكت رأس المثلث على الخط الموازي للقاعدة. الـ <span class="en">Area</span> بتحصلها إيه؟',
+      o: ['تفضل زي ما هي', 'تزيد', 'تقل'],
+      k: 0, why: 'الـ <span class="en">base</span> ثابتة والـ <span class="en">height</span> ثابت، فالمساحة ثابتة.' },
+    { q: 'مثلث <span class="en">base = 10 cm</span> و <span class="en">height = 6 cm</span>. مساحته كام؟',
+      o: ['30 cm²', '60 cm²', '16 cm²'],
+      k: 0, why: '(10 × 6) ÷ 2 = 30. متنساش القسمة على 2.' },
+    { q: 'مثلثين لهم نفس الـ <span class="en">base</span> ونفس الـ <span class="en">height</span>. إيه اللي أكيد صح؟',
+      o: ['مساحتهم متساوية', 'أطوال أضلاعهم متساوية', 'محيطهم متساوي'],
+      k: 0, why: 'المساحة بتعتمد على base و height بس. الأضلاع والمحيط ممكن يختلفوا.' }
+  ];
+
+  var quizEl = document.getElementById('quiz');
+  QS.forEach(function(item, qi){
+    var box = document.createElement('div');
+    box.className = 'quiz';
+    var h = document.createElement('div');
+    h.className = 'qq';
+    h.innerHTML = '<span style="color:#561B9B">' + (qi + 1) + '.</span> ' + item.q;
+    box.appendChild(h);
+    var fb = document.createElement('div');
+    fb.className = 'fb';
+    item.o.forEach(function(opt, oi){
+      var b = document.createElement('div');
+      b.className = 'opt';
+      b.setAttribute('role', 'button');
+      b.setAttribute('tabindex', '0');
+      b.innerHTML = '<span class="k">' + 'أبجد'[oi] + '</span><span class="v m">' + opt + '</span>';
+      function pick(){
+        if (box.dataset.done === '1') return;
+        box.dataset.done = '1';
+        var right = oi === item.k;
+        Array.prototype.forEach.call(box.querySelectorAll('.opt'), function(el, idx){
+          if (idx === item.k) el.classList.add('right');
+          else if (idx === oi) el.classList.add('wrong');
+          else el.classList.add('dim');
+        });
+        fb.className = 'fb ' + (right ? 'good' : 'no');
+        fb.innerHTML = (right ? '&#10003; صح! ' : '&#10007; لأ. ') + item.why;
+      }
+      b.addEventListener('click', pick);
+      b.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    quizEl.appendChild(box);
+  });
+
+  /* ---------- boot ---------- */
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 120); });
+  if (window.ResizeObserver){
+    var ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(resize, 80); });
+    ro.observe(canvas.parentElement);
+  }
+  resize();
+})();
+
+</script>
+</body>
+</html>
