@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#561B9B">
+<title>تحليل المقدار الثلاثي — بريب 2 | مس نسمة</title>
+<meta name="description" content="تحليل المقدار الثلاثي: Factorizing Trinomials. الدرس لسه قريبًا.">
+<link rel="canonical" href="https://nesmasalahsalemedu-bot.github.io/math-corner/lesson-p2-p2-fact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nesma's Math Corner">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تحليل المقدار الثلاثي — بريب 2 | مس نسمة">
+<meta property="og:description" content="تحليل المقدار الثلاثي: Factorizing Trinomials. الدرس لسه قريبًا.">
+<meta property="og:url" content="https://nesmasalahsalemedu-bot.github.io/math-corner/lesson-p2-p2-fact.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تحليل المقدار الثلاثي — بريب 2 | مس نسمة">
+<meta name="twitter:description" content="تحليل المقدار الثلاثي: Factorizing Trinomials. الدرس لسه قريبًا.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23561B9B'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --p:#561B9B; --p2:#7B36C9; --p3:#9C63DD;
+  --bg:#F5F1FB; --ink:#231533; --mut:#6C6080; --line:#E6DCF5;
+  --card:#fff; --y:#F5C542; --mint:#2FB48C; --coral:#EF6F5B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+a{color:inherit;text-decoration:none}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+
+/* header */
+header{background:linear-gradient(140deg,#3F0F76 0%,var(--p) 45%,var(--p2) 100%);color:#fff;padding:18px 14px 22px;border-radius:0 0 24px 24px;box-shadow:0 8px 22px rgba(86,27,155,.26);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);top:-100px;left:-50px}
+header .inner{max-width:532px;margin:0 auto;position:relative;z-index:1}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;margin-bottom:10px}
+.back svg{width:14px;height:14px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{margin:4px 0 4px;font-size:22px;font-weight:800;line-height:1.3}
+header p{margin:0;font-size:13.5px;opacity:.92}
+
+/* hero (home) */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin-top:10px}
+.avatar{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8E5BC8,#4A1485 78%);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.24), inset 0 0 0 3px rgba(255,255,255,.4);margin-bottom:8px}
+.avatar span{font-size:31px;font-weight:800;color:#fff;letter-spacing:.02em}
+.hero .nm{font-size:25px;font-weight:800;line-height:1.2}
+.hero .rl{font-size:13px;opacity:.92}
+
+/* cards */
+section{margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 3px 12px rgba(35,21,51,.05)}
+h2.sec{font-size:15px;margin:0 0 4px;color:var(--p);font-weight:800;display:flex;align-items:center;gap:8px}
+h2.sec .num{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:var(--p);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:800}
+.small{font-size:13px;color:var(--mut)}
+
+/* stage grid */
+.stages{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;box-shadow:0 3px 10px rgba(35,21,51,.05);display:flex;flex-direction:row;align-items:center;gap:12px;position:relative;overflow:hidden}
+.stage:active{transform:scale(.99)}
+.stage .ic{flex:0 0 40px;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#F3EDFB;color:var(--p);font-weight:800;font-size:15px}
+.stage .txt{flex:1;min-width:0}
+.stage .t{font-size:15.5px;font-weight:800;line-height:1.25}
+.stage .s{font-size:11.5px;color:var(--mut);margin-top:1px}
+.stage .go{font-size:12px;font-weight:800;color:var(--p);white-space:nowrap}
+
+/* revision */
+.revcard{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#561B9B,#7B36C9);color:#fff;border-radius:16px;padding:13px 14px;margin-top:12px;box-shadow:0 6px 18px rgba(86,27,155,.22)}
+.revcard .ric{flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:16px}
+.revcard .rt2{flex:1;min-width:0}
+.revcard .rt2 b{display:block;font-size:15px;line-height:1.3}
+.revcard .rt2 span{display:block;font-size:11.5px;opacity:.92;margin-top:2px;line-height:1.45}
+.revcard .rgo{font-size:12px;font-weight:800;background:rgba(255,255,255,.18);padding:7px 10px;border-radius:10px;white-space:nowrap}
+.rules{list-style:none;margin:12px 0 0;padding:0}
+.rules li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:9px;box-shadow:0 2px 8px rgba(35,21,51,.045)}
+.rules .rn{position:absolute;top:11px;left:11px;width:26px;height:26px;border-radius:8px;background:var(--p);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.rules .rt3{font-size:14.5px;font-weight:700;line-height:1.5;padding-left:34px}
+.rules .rx{margin:8px 0 0;padding:8px 10px;background:#F7F1FE;border-radius:10px;font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;direction:ltr;text-align:left;color:#3B2359;overflow-x:auto;white-space:pre-wrap}
+.dlbtn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--p);color:#fff;border-radius:13px;padding:13px 16px;font-size:14.5px;font-weight:800;margin-top:12px;box-shadow:0 4px 14px rgba(86,27,155,.22)}
+.dlbtn:active{transform:scale(.99)}
+.dlnote{font-size:11.5px;color:var(--mut);text-align:center;margin-top:6px}
+.notebox2{background:#FFF7E6;border:1px solid #F0D9A8;color:#6B4E12;border-radius:14px;padding:13px 14px;margin-top:12px;font-size:13.5px;line-height:1.65}
+.src{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.6}
+/* lesson list */
+.lesson{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-top:10px;box-shadow:0 2px 8px rgba(35,21,51,.045)}
+.lesson.soon{opacity:.72;background:#FBFAFE}
+.lesson .lt{font-size:15.5px;font-weight:800;line-height:1.3}
+.lesson .le{font-size:12px;color:var(--mut);font-family:Georgia,serif;font-style:italic;margin-top:1px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;background:#F3EDFB;color:var(--p);border:1px solid #E4D8F7}
+.badge.vid{background:#FDECEC;color:#B3362B;border-color:#F6D3CE}
+.badge.page{background:#E9F7F0;color:#166B49;border-color:#CBEBDC}
+.badge.soon{background:#F1F0F4;color:#6C6080;border-color:#E2E0E8}
+
+/* resources */
+.res{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:10px;box-shadow:0 2px 8px rgba(35,21,51,.045)}
+.res .rh{display:flex;align-items:center;gap:9px}
+.res .ri{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:800}
+.res .ri.page{background:#E9F7F0;color:#166B49}
+.res .ri.vid{background:#FDECEC;color:#B3362B}
+.res .rt{font-size:14.5px;font-weight:800;line-height:1.3}
+.res .rd{font-size:12.5px;color:var(--mut);margin-top:2px}
+.btn{display:block;text-align:center;border:0;border-radius:12px;padding:11px 14px;font-size:14.5px;font-weight:800;font-family:inherit;background:var(--p);color:#fff;margin-top:11px;box-shadow:0 2px 10px rgba(86,27,155,.22)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p3);box-shadow:none}
+.btn.vid{background:#B3362B;box-shadow:0 2px 10px rgba(179,54,43,.22)}
+
+.soonbox{background:#FBFAFE;border:1.5px dashed #D9D2E8;border-radius:16px;padding:16px;text-align:center;color:var(--mut);font-size:14px;margin-top:10px}
+.soonbox .big{display:block;font-size:16px;font-weight:800;color:var(--p);margin-bottom:3px}
+
+footer{text-align:center;font-size:12px;color:var(--mut);margin-top:22px;line-height:1.8}
+footer .nm{color:var(--p);font-weight:800}
+footer a{color:var(--p);font-weight:700}
+footer .contact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+footer .cbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:13px;font-size:13.5px;font-weight:800;border:1.5px solid var(--p);color:var(--p);background:#fff;line-height:1.2}
+footer .cbtn.wa{background:var(--p);color:#fff}
+footer .cbtn:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<header id="hd"><div class="inner" id="hdin"><a class="back" href="stage-p2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg> بريب 2</a><h1>تحليل المقدار الثلاثي</h1><p>Factorizing Trinomials</p></div></header>
+<div class="wrap" id="view">
+<section><div class="soonbox"><span class="big">قريبًا</span>الدرس ده لسه ما نزلش. أول ما يبقى فيه فيديو أو صفحة، هتلاقيه هنا.</div></section>
+</div>
+<footer>
+  <div class="contact">
+    <a class="cbtn wa" href="https://wa.me/201001373799" target="_blank" rel="noopener noreferrer">كلّميني على واتساب</a>
+    <a class="cbtn yt" href="https://www.youtube.com/@nesmasalah-u4f" target="_blank" rel="noopener noreferrer">قناتي على يوتيوب</a>
+  </div>
+  <div><span class="nm">Nesma's Math Corner</span> &middot; Mrs Nesma</div>
+  <div>رياضيات &middot; <span class="en">Grade 3 &middot; Grade 6 &middot; Prep 1 &middot; Prep 2 &middot; First Secondary</span></div>
+</footer>
+</body>
+</html>
